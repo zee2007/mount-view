@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipt | Mountain View</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .receipt-card {
+            animation: slideIn 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Mountain View Store</h1>
+    <nav>
+        <a href="shop.html">Continue Shopping</a>
+        <a href="index.html">Home</a>
+    </nav>
+</header>
+
+<div class="receipt-container">
+    <div class="receipt-card">
+        <h1> Order Receipt</h1>
+        <div id="receiptContent"></div>
+        <a href="shop.html" class="back-btn">← Continue Shopping</a>
+    </div>
+</div>
+
+<footer>
+    © 2026 Mountain View Store | Thank you for your order!
+</footer>
+
+<script>
+    function loadReceipt() {
+        const order = JSON.parse(localStorage.getItem("lastOrder"));
+        const container = document.getElementById("receiptContent");
+        
+        if (!order || !order.items || order.items.length === 0) {
+            container.innerHTML = `
+                <div style="text-align:center;padding:40px;">
+                    <h2>No order found</h2>
+                    <p>You haven't placed any orders yet.</p>
+                    <a href="shop.html" style="color:var(--primary);">Start Shopping →</a>
+                </div>
+            `;
+            return;
+        }
+        
+        let itemsHtml = '<div class="receipt-items">';
+        order.items.forEach(item => {
+            itemsHtml += `
+                <div class="receipt-item">
+                    <span>${item.name} x ${item.quantity}</span>
+                    <span>M${item.price * item.quantity}</span>
+                </div>
+            `;
+        });
+        itemsHtml += '</div>';
+        
+        container.innerHTML = `
+            <div style="text-align:left; margin-bottom:20px;">
+                <p><strong>Order ID:</strong> ${order.orderId}</p>
+                <p><strong>Date:</strong> ${order.date}</p>
+                <p><strong>Customer:</strong> ${order.customerName}</p>
+                <p><strong>Delivery Address:</strong> ${order.address}</p>
+                <p><strong>Payment Method:</strong> ${order.paymentMethod}</p>
+                ${order.mobileNumber ? `<p><strong>Mobile Number:</strong> ${order.mobileNumber}</p>` : ''}
+            </div>
+            ${itemsHtml}
+            <div class="receipt-total">
+                <strong>Total Paid: M${order.total}</strong>
+            </div>
+            <div style="text-align:center; margin-top:30px; padding-top:20px; border-top:2px dashed #eee;">
+                <p>Thank you for ordering from Mountain View! 🎉</p>
+                <small>Your food will be delivered within 30-45 minutes.</small>
+            </div>
+        `;
+        
+        // Clear the order from localStorage after displaying
+        // localStorage.removeItem("lastOrder");
+    }
+    
+    loadReceipt();
+</script>
+
+</body>
+</html>

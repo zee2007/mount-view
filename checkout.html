@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Mountain View</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header>
+    <h1>Checkout</h1>
+    <nav>
+        <a href="shop.html">← Back to Shop</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+</header>
+
+<div class="checkout-page">
+    <h1 class="checkout-title">Complete Your Order</h1>
+    
+    <div class="checkout-grid">
+        <form class="checkout-form" onsubmit="placeOrder(event)">
+            <h2>Billing Details</h2>
+            <input type="text" placeholder="Full Name" required>
+            <input type="text" placeholder="Delivery Address" required>
+            
+            <h3>Payment Method</h3>
+            <div class="payment-container">
+                <label class="payment-card">
+                    <input type="radio" name="payment" value="Cash on Delivery" required>
+                    Cash on Delivery
+                </label>
+                <label class="payment-card">
+                    <input type="radio" name="payment" value="Mobile Money">
+                    Mobile Money (EcoCash / M-Pesa)
+                </label>
+                <label class="payment-card">
+                    <input type="radio" name="payment" value="Card">
+                    Card Payment
+                </label>
+            </div>
+            
+            <div id="mobileNumberField" class="mobile-number-field" style="display:none;">
+                <input type="tel" id="mobileNumber" placeholder="Mobile Number (e.g., +266 12345678)">
+            </div>
+            
+            <button type="submit" class="pay-btn">Place Order</button>
+        </form>
+        
+        <div class="order-summary">
+            <h2>Order Summary</h2>
+            <div id="checkout-items"></div>
+            <h3 id="checkout-total">Total: M0</h3>
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2026 Mountain View Store
+</footer>
+
+</body>
+</html>

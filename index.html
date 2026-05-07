@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mountain View Store | Home</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <span> Maseru, Lesotho</span>
+    <span> 09:00 AM - 10:00 PM</span>
+    <span> +266 57897600/ 65334500</span>
+</div>
+
+<!-- HEADER -->
+<header>
+    <h1>Mountain View</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h2>Fresh Meals, Fast Delivery</h2>
+        <h1>Hot & Ready Food</h1>
+        <p>Delicious meals delivered to your doorstep </p>
+        <div class="hero-buttons">
+            <button onclick="location.href='shop.html'">Order Now</button>
+            
+        </div>
+        <small>Delivery  Pickup Fresh Daily</small>
+    </div>
+</section>
+
+<!-- OFFERS -->
+<section class="offers" id="offers">
+    <h2 class="section-title">Limited Time Offers</h2>
+    <div class="offer-container">
+        <div class="offer-card">
+            <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=400" alt="Family Combo">
+            <div class="offer-content">
+                <h3>Family Combo</h3>
+                <p>Chicken + Fries + Drinks (Serves 4)</p>
+                <div class="price">M180</div>
+                <button onclick="addToCart('Family Combo',180,'images/4.jpg')">Add to Cart</button>
+            </div>
+        </div>
+        <div class="offer-card">
+            <img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=400" alt="Street Meal">
+            <div class="offer-content">
+                <h3>Street Meal</h3>
+                <p>Chicken + Fries + Drink</p>
+                <div class="price">M75</div>
+                <button onclick="addToCart('Street Meal',75,'images/4.jpg')">Add to Cart</button>
+            </div>
+        </div>
+        <div class="offer-card">
+            <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400" alt="Chicken Wrap">
+            <div class="offer-content">
+                <h3>Chicken Wrap</h3>
+                <p>Fresh wrap with signature sauce</p>
+                <div class="price">M65</div>
+                <button onclick="addToCart('Chicken Wrap',65,'images/4.jpg')">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+    <div> Fast Delivery (30 min)</div>
+    <div>Best Quality Guaranteed</div>
+    <div>Daily Hot Offers</div>
+    <div>24/7 Customer Support</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 Mountain View Store | All Rights Reserved | Serving Lesotho with Love
+</footer>
+
+</body>
+</html>

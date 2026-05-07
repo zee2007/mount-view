@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Mountain View Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <style>
+        .category-section {
+            margin-bottom: 50px;
+        }
+        
+        .category-title {
+            font-size: 28px;
+            color: var(--dark);
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary);
+            display: inline-block;
+        }
+        
+        .category-description {
+            color: var(--muted);
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 0;
+            margin-bottom: 40px;
+        }
+        
+        .badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            z-index: 1;
+        }
+        
+        .product {
+            position: relative;
+            background: var(--card);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: 0.3s;
+        }
+        
+        .product:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .veg-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #4caf50;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+            z-index: 1;
+        }
+        
+        .nonveg-badge {
+            background: #f44336;
+        }
+        
+        .price s {
+            color: var(--muted);
+            font-size: 14px;
+            margin-right: 8px;
+        }
+        
+        .cart-quick-add {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 100;
+            transition: transform 0.3s;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .cart-quick-add:hover {
+            transform: scale(1.1);
+        }
+        
+        @media (max-width: 1200px) {
+            .products {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .products {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .product img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .product h3 {
+            margin: 15px 0 8px;
+            font-size: 18px;
+        }
+
+        .product p {
+            font-size: 13px;
+            color: var(--muted);
+            margin: 5px 15px;
+        }
+
+        .product .price {
+            font-size: 20px;
+            margin: 10px 0;
+        }
+
+        .product button {
+            width: 90%;
+            margin-bottom: 20px;
+            padding: 10px;
+            border: none;
+            background: var(--dark);
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .product button:hover {
+            background: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Mountain View Restaurant</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Menu</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+</header>
+
+<section class="page-title">
+    <h2>Our Signature Menu</h2>
+    <p>Fresh ingredients • Made with love • Served with smile</p>
+</section>
+
+<div class="offers" style="padding-top: 0;">
+    
+    <div class="category-section">
+        <h2 class="category-title">Popular Starters</h2>
+        <p class="category-description">Perfect way to begin your meal</p>
+        
+        <div class="products">
+            <div class="product">
+                <div class="veg-badge">Vegetarian</div>
+                <img src="images/1.jpg" alt="Spring Rolls">
+                <h3>Vegetable Spring Rolls</h3>
+                <p>Crispy rolls with fresh vegetables</p>
+                <p class="price">M45</p>
+                <button onclick="addToCart('Vegetable Spring Rolls',45,'images/1.jpg')">Add to Cart</button>
+            </div>
+            
+            <div class="product">
+                <div class="veg-badge nonveg-badge">Non-Veg</div>
+                <img src="images/2.jpg" alt="Chicken Wings">
+                <h3>Spicy Chicken Wings</h3>
+                <p>Grilled wings with spicy sauce</p>
+                <p class="price">M65</p>
+                <button onclick="addToCart('Spicy Chicken Wings',65,'images/2.jpg')">Add to Cart</button>
+            </div>
+            
+            <div class="product">
+                <div class="veg-badge">Vegetarian</div>
+                <img src="images/3.jpg" alt="Garlic Bread">
+                <h3>Cheesy Garlic Bread</h3>
+                <p>Toasted bread with garlic and cheese</p>
+                <p class="price">M40</p>
+                <button onclick="addToCart('Cheesy Garlic Bread',40,'images/3.jpg')">Add to Cart</button>
+            </div>
+            
+            <div class="product">
+                <div class="veg-badge nonveg-badge">Non-Veg</div>
+                <img src="images/4.jpg" alt="Chicken Tenders">
+                <h3>Crispy Chicken Tenders</h3>
+                <p>Golden fried chicken strips</p>
+                <p class="price">M55</p>
+                <button onclick="addToCart('Crispy Chicken Tenders',55,'images/4.jpg')">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="category-section">
+        <h2 class="category-title">Signature Main Courses</h2>
+        <p class="category-description">Hearty meals for lunch & dinner</p>
+        
+        <div class="products">
+            <div class="product">
+                <div class="veg-badge nonveg-badge">Non-Veg</div>
+                <img src="images/7.jpg" alt="Beef Steak">
+                <h3>Beef Steak + Rice</h3>
+                <p>Grilled beef steak served with rice</p>
+                <p class="price"><s>M95</s> M85</p>
+                <div class="badge">10% OFF</div>
+                <button onclick="addToCart('Beef Steak + Rice',85,'images/7.jpg')">Add to Cart</button>
+            </div>
+            
+            <div class="product">
+                <div class="veg-badge nonveg-badge">Non-Veg</div>
+                <img src="images/8.jpg" alt="Grilled Chicken">
+                <h3>Grilled Chicken + Rice</h3>
+                <p>Seasoned chicken breast with rice</p>
+                <p class="price">M75</p>
+                <button onclick="addToCart('Grilled Chicken + Rice',75,'images/8.jpg')">Add to Cart</button>
+            </div>
+            
+            <div class="product">
+                <div class="veg-badge nonveg-badge">Non-Veg</div>
+                <img src="images/9.jpg" alt="Beef Pasta">
+                <h3>Beef Bolognese Pasta</h3>
+                <p>Pasta with rich beef sauce</p>
+                <p class="price">M95</p>
+                <button onclick="addToCart('Beef Bolognese Pasta',95,'images/9.jpg')">Add to Cart</button>
+            </div>
+            
+            <div class="product">
+                <div class="veg-badge">Vegetarian</div>
+                <img src="images/10.jpg" alt="Vegetable Curry">
+                <h3>Vegetable Curry + Rice</h3>
+                <p>Mixed vegetables in curry sauce</p>
+                <p class="price">M65</p>
+                <button onclick="addToCart('Vegetable Curry + Rice',65,'images/10.jpg')">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="category-section">
+        <h2 class="category-title">Gourmet Burgers</h2>
+        <p class="category-description">Served with crispy fries</p>
+        
+        <div class="products">
+            <div class="product">
+                <div class="veg-badge nonveg-badge">Beef</div>
+                <img src="images/13.jpg" alt="Classic Burger">
+                <h3>Classic Beef Burger</h3>
+                <p>Beef patty with lettuce, tomato, cheese</p>
+                <p class="price">M70</p>
+                <button onclick="addToCart('Classic Beef Burger',70,'images/13.jpg')">Add to Cart</button>
+            </div>
+            
+            <div class="product">
+                <div class="veg-badge nonveg-badge">Chicken</div>
+                <img src="images/14.jpg" alt="Chicken Burger">
+                <h3>Crispy Chicken Burger</h3>
+                <p>Fried chicken with mayo & lettuce</p>
+                <p class="price">M65</p>
+                <button onclick="addToCart('Crispy Chicken Burger',65,'images/14.jpg')">Add to Cart</button>
+            </div>
+            
+            <div class="product">
+                <div class="veg-badge nonveg-badge">Beef</div>
+                <img src="images/15.jpg" alt="Double Burger">
+                <h3>Double Cheese Burger</h3>
+                <p>Two beef patties with double cheese</p>
+                <p class="price">M95</p>
+                <div class="badge">Best Seller</div>
+                <button onclick="addToCart('Double Cheese Burger',95,'images/15.jpg')">Add to Cart</button>
+            </div>
+            
+            <div class="product">
+                <div class="veg-badge">Vegetarian</div>
+                <img src="images/16.jpg" alt="Veg Burger">
+                <h3>Veggie Burger</h3>
+                <p>Plant-based patty with fresh veggies</p>
+                <p class="price">M55</p>
+                <button onclick="addToCart('Veggie Burger',55,'images/16.jpg')">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="category-section">
+        <h2 class="category-title">Artisan Pizza</h2>
+        <p class="category-description">Wood-fired, 12-inch pizza</p>
+        
+        <div class="products">
+            <div class="product">
+                <div class="veg-badge nonveg-badge">Meat</div>
+                <img src="images/19.jpg" alt="Pepperoni Pizza">
+                <h3>Pepperoni Pizza</h3>
+                <p>Pepperoni, mozzarella, tomato sauce</p>
+                <p class="price">M110</p>
+                <button onclick="addToCart('Pepperoni Pizza',110,'images/19.jpg')">Add to Cart</button>
+            </div>
+            
+            <div class="product">
+                <div class="veg-badge">Vegetarian</div>
+                <img src="images/20.jpg" alt="Margherita">
+                <h3>Margherita Pizza</h3>
+                <p>Fresh mozzarella, basil, tomato</p>
+                <p class="price">M85</p>
+                <button onclick="addToCart('Margherita Pizza',85,'images/20.jpg')">Add to Cart</button>
+            </div>
+            
+            <div class="product">
+                <div class="veg-badge nonveg-badge">Chicken</div>
+                <img src="images/21.jpg" alt="BBQ Chicken Pizza">
+                <h3>BBQ Chicken Pizza</h3>
+                <p>BBQ sauce, chicken, red onions</p>
+                <p class="price">M120</p>
+                <div class="badge">Popular</div>
+                <button onclick="addToCart('BBQ Chicken Pizza',120,'images/21.jpg')">Add to Cart</button>
+            </div>
+            
+            <div class="product">
+                <div class="veg-badge nonveg-badge">Meat</div>
+                <img src="images/22.jpg" alt="Meat Lovers">
+                <h3>Meat Lovers Pizza</h3>
+                <p>Pepperoni, sausage, beef, bacon</p>
+                <p class="price"><s>M140</s> M125</p>
+                <div class="badge">Special</div>
+                <button onclick="addToCart('Meat Lovers Pizza',125,'images/22.jpg')">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="category-section">
+        <h2 class="category-title">Sweet Desserts</h2>
+        <p class="category-description">Sweet endings to your meal</p>
+        
+        <div class="products">
+            <div class="product">
+                <img src="images/24.jpg" alt="Chocolate Cake">
+                <h3>Chocolate Lava Cake</h3>
+                <p>Warm chocolate cake with melting center</p>
+                <p class="price">M45</p>
+                <button onclick="addToCart('Chocolate Lava Cake',45,'images/24.jpg')">Add to Cart</button>
+            </div>
+            
+            <div class="product">
+                <img src="images/25.jpg" alt="Cheesecake">
+                <h3>New York Cheesecake</h3>
+                <p>Creamy cheesecake with berry sauce</p>
+                <p class="price">M50</p>
+                <button onclick="addToCart('New York Cheesecake',50,'images/25.jpg')">Add to Cart</button>
+            </div>
+            
+            <div class="product">
+                <img src="images/26.jpg" alt="Ice Cream">
+                <h3>Ice Cream Sundae</h3>
+                <p>Vanilla ice cream with chocolate syrup</p>
+                <p class="price">M35</p>
+                <button onclick="addToCart('Ice Cream Sundae',35,'images/26.jpg')">Add to Cart</button>
+            </div>
+            
+            <div class="product">
+                <img src="images/27.jpg" alt="Brownie">
+                <h3>Warm Brownie</h3>
+                <p>Fudgy brownie with walnuts</p>
+                <p class="price">M40</p>
+                <button onclick="addToCart('Warm Brownie',40,'images/27.jpg')">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="category-section">
+        <h2 class="category-title">Refreshing Drinks</h2>
+        <p class="category-description">Perfect pairings for your meal</p>
+        
+        <div class="products">
+            <div class="product">
+                <img src="images/30.jpg" alt="Soft Drink">
+                <h3>Soft Drink</h3>
+                <p>Coke, Sprite, or Fanta</p>
+                <p class="price">M15</p>
+                <button onclick="addToCart('Soft Drink',15,'images/30.jpg')">Add to Cart</button>
+            </div>
+            
+            <div class="product">
+                <img src="images/31.jpg" alt="Milkshake">
+                <h3>Milkshake</h3>
+                <p>Chocolate, Vanilla, or Strawberry</p>
+                <p class="price">M35</p>
+                <button onclick="addToCart('Milkshake',35,'images/31.jpg')">Add to Cart</button>
+            </div>
+            
+            <div class="product">
+                <img src="images/32.jpg" alt="Coffee">
+                <h3>Fresh Brewed Coffee</h3>
+                <p>Freshly brewed coffee</p>
+                <p class="price">M25</p>
+                <button onclick="addToCart('Fresh Coffee',25,'images/32.jpg')">Add to Cart</button>
+            </div>
+            
+            <div class="product">
+                <img src="images/33.jpg" alt="Fresh Juice">
+                <h3>Fresh Juice</h3>
+                <p>Orange or Mango juice</p>
+                <p class="price">M30</p>
+                <button onclick="addToCart('Fresh Juice',30,'images/33.jpg')">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="cart-quick-add" onclick="toggleCart()">
+    Cart
+</div>
+
+<div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header">
+        <h2>Your Cart</h2>
+        <button onclick="toggleCart()">✖</button>
+    </div>
+    <div id="cart-items"></div>
+    <h3 id="total">Total: M0</h3>
+    <a href="checkout.html" class="checkout-btn">Proceed to Checkout</a>
+</div>
+
+<div id="overlay" onclick="toggleCart()"></div>
+
+<footer>
+    <p>© 2026 Mountain View Restaurant | All Rights Reserved | Serving Lesotho since 2020</p>
+    <p style="margin-top: 10px; font-size: 12px;">Maseru, Lesotho | +266 1234 5678 | Open 9AM - 10PM Daily</p>
+</footer>
+
+</body>
+</html>
